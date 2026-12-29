@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Savitar Chess Engine",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "description": "Independent Stockfish 19 analysis for verified completed games and local practice.",
   "permissions": [
     "sidePanel",

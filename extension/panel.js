@@ -1,5 +1,6 @@
 import { Chess } from './chess.js';
 import { readBoardOrientation } from './orientation.js';
+import { readReviewBoard, createReviewSync } from './review-sync.js';
 import { createBook } from './opening-book.js';
 import { scanThreats, buildCoachSummary } from './tactics.js';
 import { ReviewRunner } from './review.js';
@@ -23,6 +24,7 @@ let game = new Chess(), record = null, ply = -1, baseFen = null, variantFen = nu
 let selected = null, lines = {}, engine = null, gradeWorker = null, gradeEpoch = 0;
 let ready = false, searching = false, stopping = false, task = null, pending = null, epoch = 0;
 let activeKey = '', failedKey = '', lastUrlMove = null, busy = false;
+let boardSync=null, externalView=false, followRequested=false, unavailablePolls=0;
 const cache = new Map();
 let baseLast = null, variantLast = null, boardSquares = new Map(), moveBadge = null;
 let displayedGrade = null, feedbackKey='', feedbackTone='';
@@ -133,7 +135,7 @@ function renderBoard(fen,animate=false) {
   drawLastMove(node);
   drawBestMove();updateOpening(fen);updateThreats(fen);if(animate)animateMove(lastShown());refreshCoach();
   $('fen').textContent=fen;
-  $('positionLabel').textContent=(variantFen?'Variation · ':'')+(board.turn()==='w'?'White':'Black')+' to move'+(practice?'':' · Ply '+ply+' / '+(record.positions.length-1));
+  $('positionLabel').textContent=(variantFen?(externalView?'Chess.com variation · ':'Variation · '):'')+(board.turn()==='w'?'White':'Black')+' to move'+(practice?'':' · Ply '+ply+' / '+(record.positions.length-1));
   $('back').hidden=!variantFen;
 }
 // Manual jumps reveal the board; passive archive updates never scroll the panel.
@@ -173,7 +175,7 @@ function renderLines() {
         button.textContent=(side==='w'?num+'. ':i===0?num+'... ':'')+move.san;
         button.title='Explore '+button.textContent;button.classList.toggle('first-move',i===0);
 
-        button.onclick=()=>{if(voiceInput.active)voiceInput.stop('Microphone off while exploring a variation.');const animate=(variantFen||baseFen)===move.before;clearAi();variantFen=position;variantLast=move;selected=null;renderBoard(position,animate);requestAnalysis(position);classify(move);revealBoard(true);};
+        button.onclick=()=>{if(voiceInput.active)voiceInput.stop('Microphone off while exploring a variation.');const animate=(variantFen||baseFen)===move.before;clearAi();externalView=false;variantFen=position;variantLast=move;selected=null;renderBoard(position,animate);requestAnalysis(position);classify(move);revealBoard(true);};
         if(i===0){firstButton=button;button.classList.add('line-main');}
         else {if(i>=6)button.classList.add('extra-move');moves.append(button);}
       }
@@ -278,7 +280,7 @@ function classify(last) {
 }
 function showPosition(fen, last) {
   if(voiceInput.active&&!applyingVoice)voiceInput.stop('Board changed. Start the microphone again.');
-  const animate=(variantFen||baseFen)===last?.before;clearAi();baseFen=fen;baseLast=last||null;variantFen=null;variantLast=null;selected=null;$('session').hidden=false;renderBoard(fen,animate);requestAnalysis(fen);classify(last);
+  const animate=(variantFen||baseFen)===last?.before;clearAi();externalView=false;baseFen=fen;baseLast=last||null;variantFen=null;variantLast=null;selected=null;$('session').hidden=false;renderBoard(fen,animate);requestAnalysis(fen);classify(last);
 }
 function showPly(value,reveal=false) {
   if(!record)return;value=Math.max(0,Math.min(record.positions.length-1,value));if(value===ply&&baseFen&&!variantFen){if(reveal)revealBoard();return;}ply=value;
@@ -323,6 +325,7 @@ async function askCoach(){
   finally{clearTimeout(timeout);if(aiRequest===controller){aiRequest=null;$('askCoach').disabled=false;}}
 }
 function lock(message) {
+  boardSync=null;externalView=false;unavailablePolls=0;
   terminateEngine();stopGrade();cancelReview();clearAi();baseFen=null;variantFen=null;baseLast=null;variantLast=null;displayedGrade=null;record=null;ply=-1;lines={};$('session').hidden=true;$('connection').textContent=message;resetReview();
 }
 async function target() {
@@ -369,9 +372,53 @@ async function sync(){
   try{
     t=await target();if(practice||modeToken!==token)return;if(t?.needsUsername){const message='Set a Chess.com username below to find completed games.';if(activeKey||baseFen)lock(message);else $('connection').textContent=message;if(!$('reviewAccount').open)$('reviewAccount').open=true;activeKey='';failedKey='';return;}if(!t){if(activeKey||baseFen)lock('Open a completed game to analyze.');else $('connection').textContent='Open a completed game to analyze.';activeKey='';failedKey='';return;}
     if(t.key===failedKey){if(baseFen||activeKey)lock('Game not verified as completed. Analysis disabled.');activeKey='';return;}
-    if(t.key!==activeKey){lock('Verifying completed game in public archives…');activeKey='';const r=await archived(t);if(practice||modeToken!==token)return;const now=await target();if(practice||modeToken!==token||!now||now.key!==t.key)return;t=now;record=r;activeKey=t.key;lastUrlMove=null;if(orientationMode==='auto')setOrientation(r.defaultOrientation);if(reviewCache.has(activeKey))showReport(reviewCache.get(activeKey));}
-    $('connection').textContent='Completed game · verified';const n=urlPly(t);if(n!==lastUrlMove||ply===-1){lastUrlMove=n;showPly(n);}await matchOrientation(t,token);
+    if(t.key!==activeKey){lock('Verifying completed game in public archives…');activeKey='';const r=await archived(t);if(practice||modeToken!==token)return;const now=await target();if(practice||modeToken!==token||!now||now.key!==t.key)return;t=now;record=r;activeKey=t.key;lastUrlMove=null;boardSync=createReviewSync(r,Chess);if(orientationMode==='auto')setOrientation(r.defaultOrientation);if(reviewCache.has(activeKey))showReport(reviewCache.get(activeKey));}
+    // Read the board only AFTER public-archive verification has succeeded.
+    let placement=null;
+    try{const [injection]=await chrome.scripting.executeScript({target:{tabId:t.tabId},func:readReviewBoard,args:[t.path]});placement=injection?.result||null;}catch{}
+    const now=await target();
+    if(practice||modeToken!==token||!now||now.key!==t.key||now.tabId!==t.tabId||now.path!==t.path||now.move!==t.move)return;
+    const n=urlPly(t), hintKey=t.path+'|'+(t.move??'');
+    const result=boardSync.observe(placement,n,hintKey);
+    if(result.status==='matched'){
+      unavailablePolls=0;
+      if(result.changed||followRequested||!baseFen){
+        const reveal=followRequested;followRequested=false;
+        showSyncedNode(result.node,reveal);
+      }
+      $('connection').textContent=externalView?'Completed game · following Chess.com'+(variantFen?' variation':''):'Completed game · exploring locally (Follow game to resync)';
+    }else if(result.status==='unresolved'){
+      unavailablePolls=0;
+      followRequested=false;
+      $('connection').textContent='Could not match this variation. Return to a known move and play one move at a time.';
+    }else if(result.status==='unavailable'){
+      if(++unavailablePolls>=3){
+        // Keep archive navigation available when the rendered board cannot be read.
+        // Never substitute an archive position for a known, visible variation.
+        if(!result.node&&(n!==lastUrlMove||!baseFen||followRequested)){
+          lastUrlMove=n;showPly(n,followRequested);followRequested=false;
+        }
+        $('connection').textContent=result.node?'Board unavailable · showing last verified position':'Completed game · archive only (board unavailable)';
+      }
+    }else unavailablePolls=0;
+    await matchOrientation(t,token);
   }catch(e){if(!practice&&modeToken===token){failedKey=t?.key||'';activeKey='';lock(e.message+' Analysis disabled.');}}finally{if(modeToken===token)busy=false;}
+}
+// An external branch is analysed exactly like an engine-line variation, so
+// archived accuracy/classification is not incorrectly reused for an alternative.
+function showSyncedNode(node,reveal=false){
+  const archivePly=node.archivePly;
+  const anchor=archivePly===null?node.anchorPly:archivePly;
+  const animate=(variantFen||baseFen)===node.last?.before;
+  const unchanged=externalView&&ply===anchor&&(variantFen||baseFen)===node.fen&&Boolean(variantFen)===(archivePly===null);
+  if(!unchanged){
+    clearAi();ply=anchor;baseFen=record.positions[ply];baseLast=record.moves[ply-1]||null;
+    variantFen=archivePly===null?node.fen:null;variantLast=archivePly===null?node.last:null;
+    externalView=true;selected=null;$('session').hidden=false;
+    $('prev').disabled=ply===0;$('next').disabled=ply===record.positions.length-1;
+    renderBoard(node.fen,animate);requestAnalysis(node.fen);classify(node.last);
+  }
+  if(reveal)revealBoard();
 }
 function playSquare(square){if(game.isGameOver())return;const piece=game.get(square);
   if(selected&&selected!==square){try{const m=game.move({from:selected,to:square,promotion:$('promotion').value});if(m){showPosition(game.fen(),m);return;}}catch{}}
@@ -379,7 +426,7 @@ function playSquare(square){if(game.isGameOver())return;const piece=game.get(squ
 }
 $('start').onclick=()=>{if(baseFen)requestAnalysis(variantFen||baseFen);};$('stop').onclick=()=>{terminateEngine();$('activity').textContent='Stopped';};
 $('multipv').onchange=$('search').onchange=()=>{if(baseFen)requestAnalysis(variantFen||baseFen);};
-$('back').onclick=()=>{if(baseFen){clearAi();variantFen=null;variantLast=null;renderBoard(baseFen);requestAnalysis(baseFen);classify(baseLast);revealBoard();}};
+$('back').onclick=()=>{if(baseFen){clearAi();externalView=false;variantFen=null;variantLast=null;renderBoard(baseFen);requestAnalysis(baseFen);classify(baseLast);revealBoard();}};
 $('bestArrowToggle').onchange=drawBestMove;
 $('threatToggle').onchange=()=>{const fen=variantFen||baseFen;if(fen)updateThreats(fen);};
 $('reviewStart').onclick=runReview;
@@ -432,7 +479,7 @@ $('voiceForm').onsubmit=event=>{
 function switchMode(next){
   if(voiceInput.active)voiceInput.stop();
   if(practice)practiceOrientation=orientationMode;else reviewOrientation=orientationMode;
-  modeToken++;busy=false;
+  modeToken++;busy=false;followRequested=false;
   lock(next?'Opening local practice board.':'Open a completed Chess.com game.');
   activeKey='';failedKey='';lastUrlMove=null;selected=null;
   practice=next;document.body.dataset.mode=practice?'practice':'review';
@@ -456,7 +503,7 @@ $('reset').onclick=()=>{if(!practice)return;game.reset();showPosition(game.fen()
 $('undo').onclick=()=>{if(!practice)return;game.undo();showPosition(game.fen(),game.history({verbose:true}).at(-1));};
 $('best').onclick=()=>{if(!practice||variantFen||!lines[1]||lines[1].fen!==game.fen())return;try{const m=uciMove(game,lines[1].pv[0]);showPosition(game.fen(),m);}catch{}};
 $('prev').onclick=()=>{if(!practice)showPly(ply-1,true);};$('next').onclick=()=>{if(!practice)showPly(ply+1,true);};
-$('follow').onclick=async()=>{if(practice)return;const token=modeToken,t=await target();if(!practice&&token===modeToken&&record&&t?.key===activeKey){lastUrlMove=urlPly(t);showPly(lastUrlMove,true);}};
+$('follow').onclick=()=>{if(practice)return;followRequested=true;sync();};
 
 $('archiveUsername').value=archiveUsername;
 $('reviewAccountForm').onsubmit=event=>{
@@ -466,12 +513,12 @@ $('reviewAccountForm').onsubmit=event=>{
   archiveUsername=name;$('archiveUsername').value=name;
   try{if(name)localStorage.setItem(usernameKey,name);else localStorage.removeItem(usernameKey);$('accountStatus').textContent=name?'Saved on this device.':'Saved username cleared.';}
   catch{$('accountStatus').textContent='Updated for this side-panel session only.';}
-  modeToken++;busy=false;activeKey='';failedKey='';lastUrlMove=null;lock('Refreshing completed-game connection.');sync();
+  modeToken++;busy=false;followRequested=false;activeKey='';failedKey='';lastUrlMove=null;lock('Refreshing completed-game connection.');sync();
 };
 $('practiceLink').onclick=()=>{switchMode(!practice);if(practice)revealBoard();};
-setInterval(()=>{if(!practice)sync();},500);
+setInterval(()=>{if(!practice)sync();},350);
 // Immediately close review on navigation or tab switch. Practice is disconnected.
-chrome.tabs.onActivated.addListener(()=>{if(voiceInput.active)voiceInput.stop();if(practice)return;if(baseFen){lock('Changing tabs.');activeKey='';}sync();});
+chrome.tabs.onActivated.addListener(()=>{if(voiceInput.active)voiceInput.stop();if(practice)return;modeToken++;busy=false;followRequested=false;lock('Changing tabs.');activeKey='';failedKey='';sync();});
 chrome.tabs.onUpdated.addListener((id,change)=>{if(!practice&&change.url)sync();});
 switchMode(practice);
 book.loadExtended().then(count=>{if(count&&baseFen){gradeCache.clear();updateOpening(variantFen||baseFen);classify(lastShown());}}).catch(()=>{}).finally(()=>{extendedLoading=false;});
