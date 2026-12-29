@@ -27,4 +27,4 @@ for (const file of new Set(paths)) {
 for (const [file,magic] of [['engine/stockfish-19-single.wasm','0061736d'],['engine/stockfish-19-lite-single.wasm','0061736d']]) {
   if (readFileSync(join(root,'extension',file)).subarray(0,4).toString('hex') !== magic) throw new Error('Invalid WebAssembly: '+file);
 }
-console.log('Verified Savitar '+pkg.version+': manifest, local assets, engine files, and version consistency.');
+console.log('Verified Chessitar '+pkg.version+': manifest, local assets, engine files, and version consistency.');

@@ -28,4 +28,4 @@ const pairs = [
 for (const [src] of pairs) if (!existsSync(src)) throw new Error('Missing dependency file: ' + src);
 mkdirSync(engine, { recursive: true });
 for (const [src, dest] of pairs) copyFileSync(src, dest);
-console.log('Savitar dependencies restored. Load the extension/ folder in Chrome.');
+console.log('Chessitar dependencies restored. Load the extension/ folder in Chrome.');
