@@ -1,8 +1,9 @@
 <p align="center">
-  <img src="extension/icons/icon128.png" alt="Savitar icy knight emblem" width="112" height="112" />
+  <img src="docs/images/social-preview.png" alt="Chessitar by Savigawd — electric blue knight" width="960" />
 </p>
 
-<h1 align="center">Savitar Chess Engine</h1>
+<h1 align="center">Chessitar</h1>
+<p align="center"><strong>by Savigawd</strong> · formerly Savitar Chess Engine</p>
 
 <p align="center"><strong>Study the position. Understand the move. Improve your game.</strong></p>
 <p align="center">
@@ -10,7 +11,7 @@
 </p>
 
 <p align="center">
-  <img alt="Version 1.4.1" src="https://img.shields.io/badge/version-1.4.1-7C3AED?style=flat-square" />
+  <img alt="Version 1.5.0" src="https://img.shields.io/badge/version-1.5.0-087BAA?style=flat-square" />
   <img alt="Chrome Manifest V3" src="https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?style=flat-square" />
   <img alt="Stockfish 19" src="https://img.shields.io/badge/Stockfish-19-B52638?style=flat-square" />
   <img alt="Local engine" src="https://img.shields.io/badge/engine-local-222222?style=flat-square" />
@@ -24,29 +25,37 @@
   <a href="#connect-with-the-developer">Contact</a>
 </p>
 
-## Download Savitar v1.4.1
+## Download Chessitar v1.5.0
 
 <p align="center">
-  <a href="https://github.com/Savigawd/Savitar-Chess-Engine/releases/download/v1.4.1/Savitar-Chess-Engine-v1.4.1-Chrome.zip"><img alt="Download Savitar for Chrome" src="https://img.shields.io/badge/Download%20for%20Chrome-v1.4.1-7C3AED?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" /></a>
+  <a href="https://github.com/Savigawd/Chessitar/releases/download/v1.5.0/Chessitar-v1.5.0-Chrome.zip"><img alt="Download Chessitar for Chrome" src="https://img.shields.io/badge/Download%20for%20Chrome-v1.5.0-087BAA?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white" /></a>
 </p>
 
-**[Download the ready-to-install Chrome ZIP](https://github.com/Savigawd/Savitar-Chess-Engine/releases/download/v1.4.1/Savitar-Chess-Engine-v1.4.1-Chrome.zip)** · 82 MB · Full Stockfish 19 included
+**[Download the ready-to-install Chrome ZIP](https://github.com/Savigawd/Chessitar/releases/download/v1.5.0/Chessitar-v1.5.0-Chrome.zip)** · 82 MB · Full Stockfish 19 included
 
 1. Extract the ZIP to a permanent location.
 2. Open `chrome://extensions` in Chrome and turn on **Developer mode**.
-3. Click **Load unpacked** and choose the `Savitar-Chess/extension` folder (the one with `manifest.json`).
-4. Pin Savitar and click its toolbar icon to open the side panel.
+3. Click **Load unpacked** and choose the `Chessitar/extension` folder (the one with `manifest.json`).
+4. Pin Chessitar and click its toolbar icon to open the side panel.
 
 No Node.js, npm, PowerShell or separate Stockfish installation required. Do not download GitHub's automatic "Source code" archives unless you want to build it yourself.
 
+## New in v1.5.0
+
+- Chessitar identity: new electric-blue knight icon, silver/cyan light theme and midnight-blue dark theme.
+- Updated public README, release packaging, share artwork and interface design previews.
+- All v1.4.1 review and practice features preserved.
+
 ## New in v1.4.1
 
-- Play alternative moves on a verified completed Chess.com game and Savitar follows the displayed position.
+- Play alternative moves on a verified completed Chess.com game and Chessitar follows the displayed position.
 - Explore continuations, undo moves and return to the original archived line.
 - Legal move reconstruction preserves castling, promotions and en passant; ambiguous positions show a sync warning instead of inventing a line.
 - Easy ZIP installation with the full and lite engines bundled. No additional Chrome permissions.
 
 ## New in v1.4.0
+
+<details><summary>Previous-release voice and creator-support screenshots (v1.4.0)</summary>
 
 <table>
   <tr><td align="center"><strong>Voice moves</strong></td><td align="center"><strong>Creator and support</strong></td></tr>
@@ -56,11 +65,13 @@ No Node.js, npm, PowerShell or separate Stockfish installation required. Do not 
   </tr>
 </table>
 
+</details>
+
 The practice board accepts spoken or typed moves; live games use Chess.com's own voice-control feature. The microphone is optional and the voice image shows a typed command for reproducibility.
 
 ## Studio preview
 
-**Savitar Studio v1.3.9** introduces a handcrafted maple-and-walnut board, a calmer purple color palette, and a focused analysis workspace.
+**Chessitar Studio** pairs the original maple-and-walnut board with a crisp cyan/steel interface and a focused analysis workspace.
 
 <table>
   <tr>
@@ -68,42 +79,42 @@ The practice board accepts spoken or typed moves; live games use Chess.com's own
     <td align="center"><strong>Dark mode</strong></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/images/studio-light.png"><img src="docs/images/studio-light.png" alt="Savitar Studio light mode with the wooden board and expandable engine lines" width="330" /></a></td>
-    <td align="center" valign="top"><a href="docs/images/studio-dark.png"><img src="docs/images/studio-dark.png" alt="Savitar Studio dark mode with the wooden board and expandable engine lines" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/design-light.png"><img src="docs/images/design-light.png" alt="Chessitar Studio light mode with the wooden board and expandable engine lines" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/design-dark.png"><img src="docs/images/design-dark.png" alt="Chessitar Studio dark mode with the wooden board and expandable engine lines" width="330" /></a></td>
   </tr>
   <tr>
     <td align="center"><strong>Move-by-move game review</strong></td>
     <td align="center"><strong>Full game analysis</strong></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/images/studio-game-review.png"><img src="docs/images/studio-game-review.png" alt="Sample completed-game review with a blunder classification, best alternative and position balance" width="330" /></a></td>
-    <td align="center" valign="top"><a href="docs/images/studio-summary.png"><img src="docs/images/studio-summary.png" alt="Sample post-game summary showing accuracy, move classifications and critical moments" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/design-game-review.png"><img src="docs/images/design-game-review.png" alt="Sample completed-game review with a blunder classification, best alternative and position balance" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/design-summary.png"><img src="docs/images/design-summary.png" alt="Sample post-game summary showing accuracy, move classifications and critical moments" width="330" /></a></td>
   </tr>
 </table>
 
-*Real local Stockfish output, with independent practice and a synthetic completed-game fixture for review screenshots. Engine scores may vary by search depth. SF Pro Display is selected when installed on the device; a system-font fallback is used otherwise.*
+*Rendered design illustrations of v1.5.0 using the new palette, original piece assets, and real locally calculated Stockfish 19 Lite results from a training fixture. These are UI previews, not live browser screenshots. Engine scores and move classifications vary by search depth. SF Pro Display is selected when installed on the device; a system-font fallback is used otherwise.*
 
-[Download the Chrome ZIP](https://github.com/Savigawd/Savitar-Chess-Engine/releases/download/v1.4.1/Savitar-Chess-Engine-v1.4.1-Chrome.zip) · [Release notes](https://github.com/Savigawd/Savitar-Chess-Engine/releases/tag/v1.4.1)
+[Download the Chrome ZIP](https://github.com/Savigawd/Chessitar/releases/download/v1.5.0/Chessitar-v1.5.0-Chrome.zip) · [Release notes](https://github.com/Savigawd/Chessitar/releases/tag/v1.5.0)
 
 ## Features
 
 | Feature | What it does |
 | --- | --- |
 | **Stockfish 19 analysis** | Local full-strength evaluation, continuous or fixed-depth search, and multiple clickable variations. |
-| **Light and dark themes** | Switch instantly between a light interface and a dark purple interface; the selection is saved locally. |
+| **Light and dark themes** | Switch instantly between a light interface and a midnight-blue interface; the selection is saved locally. |
 | **Visual board analysis** | Original maple/walnut board, balance-of-power evaluation, move highlights, best-move arrows, quality animations and orientation controls. |
 | **Analysis workspace** | Ranked expandable engine lines, insights, and full-game review in focused tabs. |
 | **Completed-game review** | Follow verified archived Chess.com games and legal alternative moves played on the review board. |
 | **Post-game summary** | Accuracy estimates for both sides, Book and move-quality counts, clickable critical moments and best alternatives. |
 | **Opening recognition** | Identify familiar opening lines using the built-in and extended opening database. |
 | **Threat detection** | Highlight potential static tactical patterns, including hanging pieces, pins and forks. |
-| **Savitar coach** | Engine-based observations and optional explanations from a local Ollama model. |
+| **Chessitar coach** | Engine-based observations and optional explanations from a local Ollama model. |
 | **Voice moves** | Opt-in microphone or typed chess commands on the independent practice board; link to Chess.com native voice control for live games. |
 | **Independent practice** | Play either side, undo moves, explore variations and replay an engine-recommended move without leaving the side panel. |
 
 ## Installation
 
-**For most users:** [download the installer-free ZIP](https://github.com/Savigawd/Savitar-Chess-Engine/releases/download/v1.4.1/Savitar-Chess-Engine-v1.4.1-Chrome.zip) and follow the four steps at the top. Keep the extracted folder in place. Chrome loads Savitar as an unpacked extension; it is not a Chrome Web Store listing.
+**For most users:** [download the installer-free ZIP](https://github.com/Savigawd/Chessitar/releases/download/v1.5.0/Chessitar-v1.5.0-Chrome.zip) and follow the four steps at the top. Keep the extracted folder in place. Chrome loads Chessitar as an unpacked extension; it is not a Chrome Web Store listing.
 
 **Updating an existing installation:** close the side panel, replace the contents of your existing `extension` folder with the new `extension` folder contents (back up the old folder first), then click Reload on the extension's card in `chrome://extensions`. Alternatively load the new folder; avoid keeping two copies enabled.
 
@@ -113,8 +124,8 @@ The practice board accepts spoken or typed moves; live games use Chess.com's own
 Requires Git, Node.js and npm.
 
 ```sh
-git clone https://github.com/Savigawd/Savitar-Chess-Engine.git
-cd Savitar-Chess-Engine
+git clone https://github.com/Savigawd/Chessitar.git
+cd Chessitar
 npm ci --ignore-scripts
 npm run setup
 npm run verify
@@ -130,7 +141,7 @@ Windows users can double-click `Setup-Savitar.cmd` or use `npm.cmd` if PowerShel
 ### Review a completed game
 
 1. Open a completed Chess.com game or its Game Review page, available in the public player archives.
-2. Open the Savitar side panel. It verifies that the game is completed before displaying review analysis.
+2. Open the Chessitar side panel. It verifies that the game is completed before displaying review analysis.
 3. Use Previous, Next, Follow game or the move list on Chess.com to navigate archived positions. Play a legal alternative on the verified review board to follow its continuation automatically; return to a known position if synchronization is unavailable.
 4. Expand **Board & engine settings** to choose orientation, search depth, variations and overlay preferences. Click a recommended variation to bring its board position into view.
 5. Click **Analyze game** in the Full game analysis section for a post-game summary. Select a move count or critical moment to jump to that position.
@@ -139,9 +150,9 @@ If the game URL does not contain a player name, include the correct `username` q
 
 ### Voice moves
 
-Open **Practice board** and select **Start mic** to use English speech recognition, or type commands directly. For example: "knight to f3", "e2 to e4", "knight takes c4", "castle kingside", and "e8 promote to knight". Only uniquely identified legal moves are played. Stop the microphone whenever you like; it also stops on mode or tab switches. Chrome may use its online speech service, so microphone use can require internet access and permission. Savitar does not store recordings. Typed commands work offline.
+Open **Practice board** and select **Start mic** to use English speech recognition, or type commands directly. For example: "knight to f3", "e2 to e4", "knight takes c4", "castle kingside", and "e8 promote to knight". Only uniquely identified legal moves are played. Stop the microphone whenever you like; it also stops on mode or tab switches. Chrome may use its online speech service, so microphone use can require internet access and permission. Chessitar does not store recordings. Typed commands work offline.
 
-For live and daily games, use [Chess.com’s native voice control](https://support.chess.com/en/articles/12872404-how-do-i-make-moves-using-my-voice). Enable the feature in Chess.com’s Board settings, then hold Space and speak your own move. Savitar does not inject moves or provide live engine analysis.
+For live and daily games, use [Chess.com’s native voice control](https://support.chess.com/en/articles/12872404-how-do-i-make-moves-using-my-voice). Enable the feature in Chess.com’s Board settings, then hold Space and speak your own move. Chessitar does not inject moves or provide live engine analysis.
 
 ### Practice independently
 
@@ -157,19 +168,19 @@ Run Ollama locally with a compatible text model installed, then select **Connect
 - Review mode uses public Chess.com archive data and reads the visible board placement and orientation on the verified completed-game page.
 - Practice moves stay on the independent board and are not sent to Chess.com.
 - Ollama connections are optional and local.
-- Use Savitar for post-game study and independent practice, not assistance during ongoing games against other players.
+- Use Chessitar for post-game study and independent practice, not assistance during ongoing games against other players.
 
-Savitar is an independent project and is not affiliated with Chess.com. The estimates for accuracy, Brilliant, Great and other move classifications are Savitar's own engine heuristics, not official Chess.com ratings. Archive availability, opening coverage and static threat recognition are not guaranteed for every position.
+Chessitar is an independent project and is not affiliated with Chess.com. The estimates for accuracy, Brilliant, Great and other move classifications are Chessitar's own engine heuristics, not official Chess.com ratings. Archive availability, opening coverage and static threat recognition are not guaranteed for every position.
 
 See [Privacy notice](PRIVACY.md), [changelog](CHANGELOG.md), and [release checklist](docs/RELEASING.md).
 
 ## Project structure
 
 ```text
-Savitar-Chess-Engine/
+Chessitar/
 ├── docs/images/       Example screenshots
 ├── extension/         Chrome extension (Manifest V3)
-│   ├── icons/         Savitar brand icon
+│   ├── icons/         Chessitar brand icon
 │   ├── openings-data/ Opening database
 │   └── pieces/        Original chess-piece artwork
 ├── licenses/          Third-party license texts
@@ -186,9 +197,9 @@ Savitar-Chess-Engine/
 | [chess.js](https://github.com/jhlywa/chess.js) | npm `chess.js@1.4.0` · BSD-2-Clause · [License](licenses/chess.js-BSD-2-Clause.txt) |
 | [Lichess chess openings](https://github.com/lichess-org/chess-openings) | CC0 dataset · [Dataset metadata](extension/openings-data/index.json) |
 
-Savitar's original code and original chess-piece SVGs are licensed under [GPL-3.0-only](LICENSE). The Savitar logo, icons and promotional artwork have [separate branding terms](BRANDING.md). Third-party components retain their own licenses. The ready-to-install ZIP contains unmodified Stockfish.js 19.0.2 single-threaded binaries. Corresponding source and build instructions: [Stockfish.js v19.0.2](https://github.com/nmrugg/stockfish.js/tree/v19.0.2) · [upstream source archive](https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.zip).
+Chessitar's original code and original chess-piece SVGs are licensed under [GPL-3.0-only](LICENSE). The Chessitar logo, icons and promotional artwork have [separate branding terms](BRANDING.md). Third-party components retain their own licenses. The ready-to-install ZIP contains unmodified Stockfish.js 19.0.2 single-threaded binaries. Corresponding source and build instructions: [Stockfish.js v19.0.2](https://github.com/nmrugg/stockfish.js/tree/v19.0.2) · [upstream source archive](https://github.com/nmrugg/stockfish.js/archive/refs/tags/v19.0.2.zip).
 
 ## Connect with the developer
 
 - [Savigawd.com](https://savigawd.com/)
-- [Support Savitar on Patreon](https://www.patreon.com/cw/Savigawd)
+- [Support Chessitar on Patreon](https://www.patreon.com/cw/Savigawd)

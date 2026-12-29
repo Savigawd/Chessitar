@@ -2,7 +2,7 @@
 setlocal
 cd /d "%~dp0"
 echo.
-echo SAVITAR CHESS ENGINE - Setup
+echo CHESSITAR - Setup
 echo ============================
 where node.exe >nul 2>nul
 if errorlevel 1 goto missing

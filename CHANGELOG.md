@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.5.0 - Chessitar identity
+
+- Renamed the project to Chessitar by Savigawd.
+- New cyan knight logo, extension icons, silver/cyan and midnight-blue themes.
+- Updated screenshots, social preview, installation documentation and packaged release.
+- Preserved the original wood board, local preferences and existing engine, voice and review features.
+
 ## 1.4.1 - Review variation sync and ready-to-install ZIP
 
 - Follows legal alternative moves manually played on verified completed Chess.com review boards, with fresh evaluation and classification.
