@@ -1,14 +1,14 @@
 {
   "manifest_version": 3,
-  "name": "Savitar Chess Engine",
-  "version": "1.4.1",
-  "description": "Independent Stockfish 19 analysis for verified completed games and local practice.",
+  "name": "Chessitar",
+  "version": "1.5.0",
+  "description": "Chessitar by Savigawd \u2014 local Stockfish 19 analysis for completed games and independent practice.",
   "permissions": [
     "sidePanel",
     "scripting"
   ],
   "action": {
-    "default_title": "Savitar Chess Engine",
+    "default_title": "Chessitar",
     "default_icon": {
       "16": "icons/icon16.png",
       "32": "icons/icon32.png",
