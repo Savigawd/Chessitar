@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/images/social-preview.png" alt="Chessitar by Savigawd — electric blue knight" width="960" />
+  <img src="docs/images/chessitar-logo.png" alt="Chessitar — circular electric-blue knight emblem" width="140" />
 </p>
 
 <h1 align="center">Chessitar</h1>
@@ -43,7 +43,7 @@ No Node.js, npm, PowerShell or separate Stockfish installation required. Do not 
 ## New in v1.5.0
 
 - Chessitar identity: new electric-blue knight icon, silver/cyan light theme and midnight-blue dark theme.
-- Updated public README, release packaging, share artwork and interface design previews.
+- Updated public README, release packaging, share artwork and interface previews.
 - All v1.4.1 review and practice features preserved.
 
 ## New in v1.4.1
@@ -79,22 +79,22 @@ The practice board accepts spoken or typed moves; live games use Chess.com's own
     <td align="center"><strong>Dark mode</strong></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/images/design-light.png"><img src="docs/images/design-light.png" alt="Chessitar Studio light mode with the wooden board and expandable engine lines" width="330" /></a></td>
-    <td align="center" valign="top"><a href="docs/images/design-dark.png"><img src="docs/images/design-dark.png" alt="Chessitar Studio dark mode with the wooden board and expandable engine lines" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/rendered-light.jpg"><img src="docs/images/rendered-light.jpg" alt="Chessitar Studio light mode with the wooden board and expandable engine lines" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/rendered-dark.jpg"><img src="docs/images/rendered-dark.jpg" alt="Chessitar Studio dark mode with the wooden board and expandable engine lines" width="330" /></a></td>
   </tr>
   <tr>
     <td align="center"><strong>Move-by-move game review</strong></td>
     <td align="center"><strong>Full game analysis</strong></td>
   </tr>
   <tr>
-    <td align="center" valign="top"><a href="docs/images/design-game-review.png"><img src="docs/images/design-game-review.png" alt="Sample completed-game review with a blunder classification, best alternative and position balance" width="330" /></a></td>
-    <td align="center" valign="top"><a href="docs/images/design-summary.png"><img src="docs/images/design-summary.png" alt="Sample post-game summary showing accuracy, move classifications and critical moments" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/rendered-review.jpg"><img src="docs/images/rendered-review.jpg" alt="Sample completed-game review with a blunder classification, best alternative and position balance" width="330" /></a></td>
+    <td align="center" valign="top"><a href="docs/images/rendered-summary.jpg"><img src="docs/images/rendered-summary.jpg" alt="Sample post-game summary showing accuracy, move classifications and critical moments" width="330" /></a></td>
   </tr>
 </table>
 
-*Rendered design illustrations of v1.5.0 using the new palette, original piece assets, and real locally calculated Stockfish 19 Lite results from a training fixture. These are UI previews, not live browser screenshots. Engine scores and move classifications vary by search depth. SF Pro Display is selected when installed on the device; a system-font fallback is used otherwise.*
+*Screenshots of the actual v1.5.0 panel HTML, CSS and board/analysis rendering code, using locally calculated Stockfish 19 Lite results from a sample training game. These are static interface previews, not screenshots of a connected Chess.com game or a running Chrome extension. Engine scores and move classifications vary by search depth. SF Pro Display is selected when installed on the device; a system-font fallback is used otherwise.*
 
-[Download the Chrome ZIP](https://github.com/Savigawd/Chessitar/releases/download/v1.5.0/Chessitar-v1.5.0-Chrome.zip) · [Release notes](https://github.com/Savigawd/Chessitar/releases/tag/v1.5.0)
+[View the website preview](https://savigawd.com/chessitar-preview?view=dark) · [Download the Chrome ZIP](https://github.com/Savigawd/Chessitar/releases/download/v1.5.0/Chessitar-v1.5.0-Chrome.zip) · [Release notes](https://github.com/Savigawd/Chessitar/releases/tag/v1.5.0)
 
 ## Features
 
