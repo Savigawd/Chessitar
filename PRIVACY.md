@@ -1,13 +1,13 @@
 # Savitar Chess Engine - Privacy notice
 
-Applies to version 1.4.0 and the current source repository.
+Applies to version 1.4.1 and the current source repository.
 
 ## Data used
 
 - **Appearance:** The selected light or dark theme is stored locally in the extension. No theme information is sent to a server.
 
 - **Review account:** The username you enter is stored locally in extension storage on your device (localStorage). You can clear it by saving an empty username, or by removing the extension. A username in a completed-game URL takes priority.
-- **Active tab:** Review mode checks the active tab URL for supported Chess.com game pages. It uses the game ID, optional username and move parameter to locate and follow a completed game. It reads board-orientation information on a verified game page.
+- **Active tab:** Review mode checks the active tab URL for supported Chess.com game pages. It uses the game ID, optional username and move parameter to locate and follow a completed game. It reads the visible piece placement and board orientation on a verified completed game page to follow legal review variations. This board data is reconstructed and analyzed locally, not uploaded to Savitar or used on active games.
 - **Public game archives:** The extension sends requests to Chess.com's public API for the chosen player and imports completed game records (PGNs, names and ratings, when present). Game positions, review results and engine evaluations are kept in the active extension session; they are not uploaded to a Savitar server.
 - **Practice:** The independent practice board and Stockfish analysis run locally. Practice moves are not submitted to Chess.com.
 - **Optional Ollama coach:** If you request localhost permission and use this feature, the extension contacts your Ollama service at `http://127.0.0.1:11434`. The selected model receives position data, engine lines, move classifications and tactical observations for the requested explanation. Savitar does not send this data to a developer-hosted AI service. Your own Ollama configuration and models may have their own behavior.

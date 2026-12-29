@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.4.1 - Review variation sync and ready-to-install ZIP
+
+- Follows legal alternative moves manually played on verified completed Chess.com review boards, with fresh evaluation and classification.
+- Supports undo, rejoining archive positions and uniquely reconstructable continuations; uncertain positions show a sync warning.
+- Includes full and lite Stockfish 19 binaries in the downloadable Chrome ZIP, with no dependency setup for ordinary users.
+- Updated README and privacy notice; no changes to permissions.
+
 ## 1.4.0 - Voice moves and creator support
 
 - Added optional microphone recognition and typed commands on the independent practice board, with unique legal-move matching and explicit promotion.

@@ -1,13 +1,13 @@
 {
   "name": "savitar-chess",
-  "version": "1.4.0",
+  "version": "1.4.1",
   "private": true,
   "description": "Chrome side panel for completed-game chess review and independent local practice",
   "license": "GPL-3.0-only",
   "scripts": {
     "setup": "node scripts/setup.mjs",
     "verify": "node scripts/verify.mjs",
-    "test": "node --test scripts/voice.test.mjs"
+    "test": "node --test scripts/voice.test.mjs scripts/review-sync.test.mjs"
   },
   "dependencies": {
     "chess.js": "1.4.0",
